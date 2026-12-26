@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link th:href="@{/style.css}" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body>
+
+<a th:href="@{/}">Create User</a>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Salary</th>
+    </tr>
+
+<!--&lt;!&ndash;    <tr th:object="${staff}">&ndash;&gt;-->
+<!--&lt;!&ndash;        <td th:text="*{staffName}"></td>&ndash;&gt;-->
+<!--&lt;!&ndash;        <td th:text="*{staffTitle}"></td>&ndash;&gt;-->
+<!--&lt;!&ndash;        <td th:text="*{staffSalary > 10000 ?  staffSalary : 'Low'}"></td>&ndash;&gt;-->
+<!--&lt;!&ndash;    </tr>&ndash;&gt;-->
+
+    <tr th:each="oneStaff: ${allStaff}">
+        <td th:text="${oneStaff.staffName}"></td>
+        <td th:text="${oneStaff.staffTitle}"></td>
+        <td th:text="${oneStaff.staffSalary}"></td>
+    </tr>
+</table>
+
+
+
+
+<!--<div class="one" th:switch="${staff.staffName}">-->
+<!--<p th:case="'Eslam'">Hi Eslam Mohammed Ragab</p>-->
+<!--<p th:case="'Alla'">Hi Alla Mohammed Ragab</p>-->
+<!--<p th:case="'Rady'">Hi Rady</p>-->
+<!--<p th:case="*">Not Found Name In Switch Case</p>-->
+<!--</div>-->
+</body>
+</html>

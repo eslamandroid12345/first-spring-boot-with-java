@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users List</title>
+    <style>
+        p{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+
+<a th:href="@{/getallstaff}">Users List</a><br>
+<a th:href="@{/}">User Create</a>
+
+<h2>Create User</h2>
+
+<form method="post" th:object="${Staff}" th:action="@{/dataSubmitForm}">
+    <label >Staff name:</label><br>
+    <input type="text" th:field="*{staffName}"><br>
+    <p th:errors="*{staffName}"></p>
+    <label >Staff Title:</label><br>
+    <input type="text" th:field="*{staffTitle}"><br><br>
+    <p th:errors="*{staffTitle}"></p>
+    <label >Salary:</label><br>
+    <input type="text" th:field="*{staffSalary}"><br><br>
+    <p th:errors="*{staffSalary}"></p>
+
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
